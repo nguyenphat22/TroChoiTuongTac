@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Khởi động - Mảng</title>
+<style>
+    body {
+        font-family: Arial;
+        background: linear-gradient(to right, #36d1dc, #5b86e5);
+        text-align: center;
+        padding: 30px;
+        color: #333;
+    }
+
+    .box {
+        background: white;
+        width: 500px;
+        margin: auto;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+        margin-bottom: 10px;
+    }
+
+    .progress {
+        height: 15px;
+        background: #ddd;
+        border-radius: 10px;
+        margin-bottom: 15px;
+    }
+
+    .bar {
+        height: 100%;
+        width: 0%;
+        background: #4caf50;
+        border-radius: 10px;
+    }
+
+    button {
+        display: block;
+        margin: 8px auto;
+        padding: 10px;
+        width: 80%;
+        border: none;
+        border-radius: 8px;
+        background: #5b86e5;
+        color: white;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #3f6ad8;
+    }
+
+    #result {
+        font-weight: bold;
+        margin-top: 10px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>🚀 Khởi động: Mảng</h2>
+
+    <div class="progress">
+        <div class="bar" id="bar"></div>
+    </div>
+
+    <h3 id="question"></h3>
+    <div id="answers"></div>
+
+    <p id="result"></p>
+</div>
+
+<script>
+let questions = [
+    {
+        q: "Để lưu danh sách tên 40 học sinh, nên dùng kiểu dữ liệu nào?",
+        options: ["Biến đơn", "List (mảng 1 chiều)", "Số nguyên", "Boolean"],
+        correct: 1
+    },
+    {
+        q: "Dữ liệu nào phù hợp với mảng 2 chiều?",
+        options: ["Danh sách tên", "Chiều cao", "Bảng điểm (HS × môn)", "Một số"],
+        correct: 2
+    },
+    {
+        q: "List trong Python dùng để làm gì?",
+        options: ["Lưu nhiều giá trị", "Chỉ 1 giá trị", "Chỉ số", "Chỉ chuỗi"],
+        correct: 0
+    },
+    {
+        q: "Nhược điểm khi dùng nhiều biến riêng lẻ?",
+        options: ["Nhanh hơn", "Dễ quản lý", "Khó quản lý", "Không có"],
+        correct: 2
+    },
+    {
+        q: "Tình huống nào cần mảng 2 chiều?",
+        options: ["10 số", "Tên HS", "Tọa độ (x,y)", "1 số"],
+        correct: 2
+    }
+];
+
+let index = 0;
+let score = 0;
+
+function loadQuestion() {
+    let q = questions[index];
+    document.getElementById("question").innerText = q.q;
+
+    let answersDiv = document.getElementById("answers");
+    answersDiv.innerHTML = "";
+    document.getElementById("result").innerText = "";
+
+    q.options.forEach((opt, i) => {
+        let btn = document.createElement("button");
+        btn.innerText = opt;
+        btn.onclick = () => checkAnswer(i);
+        answersDiv.appendChild(btn);
+    });
+
+    updateProgress();
+}
+
+function checkAnswer(ans) {
+    let q = questions[index];
+
+    if (ans === q.correct) {
+        score++;
+        document.getElementById("result").innerText = "✅ Chính xác!";
+    } else {
+        document.getElementById("result").innerText = "❌ Chưa đúng!";
+    }
+
+    setTimeout(() => {
+        index++;
+        if (index < questions.length) {
+            loadQuestion();
+        } else {
+            showResult();
+        }
+    }, 800);
+}
+
+function updateProgress() {
+    let percent = (index / questions.length) * 100;
+    document.getElementById("bar").style.width = percent + "%";
+}
+
+function showResult() {
+    document.querySelector(".box").innerHTML = `
+        <h2>🎉 Hoàn thành!</h2>
+        <h3>Điểm: ${score}/5</h3>
+        <p>${score >= 4 ? "Rất tốt!" : "Cần ôn lại chút nhé!"}</p>
+    `;
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
